@@ -1,0 +1,87 @@
+name: Submit a theme
+description: Share your ReBOX theme so it can be published in the Theme Store.
+title: "[Theme] "
+labels: ["theme-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a theme. Fill in the fields below and attach the theme's zip.
+        You can make a theme with the [ReBOX Theme Editor](https://reyanon.github.io/ReBOX/editor/) (**Export ZIP**).
+  - type: input
+    id: name
+    attributes:
+      label: Theme name
+      description: The name shown in the Theme Store.
+      placeholder: Midnight Arcade
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: Your name or handle, shown in the Theme Store as the theme's author.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences for the Theme Store.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Theme zip and preview
+      description: |
+        Drag the theme's zip here (the zip holds one folder named after the theme's id, as Export ZIP makes it).
+        A screenshot or preview picture is welcome too.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ReBOX version tested
+      description: The ReBOX version you made and tested the theme with, for example v1.1.2.
+  - type: dropdown
+    id: third_party
+    attributes:
+      label: Third-party resources
+      description: Pictures, fonts or music in the theme that you did not make yourself.
+      options:
+        - No, everything in the theme is my own work
+        - Yes, and each one is under a license allowed below (listed in the next field)
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Licenses allowed for third-party resources** (the license must let anyone share and change the file):
+        - Public domain or CC0
+        - CC BY 4.0 (give the credit line in the list below)
+        - CC BY-SA 4.0 (give the credit line; the theme is then shared under the same license)
+        - SIL Open Font License 1.1 (fonts)
+        - MIT, BSD or Apache 2.0
+
+        **Not allowed:**
+        - Licenses with NonCommercial (NC) or NoDerivatives (ND) terms
+        - "Free for personal use" fonts or pictures
+        - Stock pictures without a license that allows sharing
+        - Art, logos, screenshots or music taken from games or other products (including arcade cabinet and flyer art)
+  - type: textarea
+    id: credits
+    attributes:
+      label: Third-party resources and their licenses
+      description: For each one, the file in the theme, where it comes from (a link), its author and its license.
+      placeholder: |
+        font.ttf - Example Sans by Jane Doe, https://example.com/font - SIL Open Font License 1.1
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Agreement
+      options:
+        - label: This theme contains no copyrighted resources, other than ones under an allowed license listed above.
+          required: true
+        - label: I agree to this theme being published in the ReBOX Theme Store.
+          required: true
